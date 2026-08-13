@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Amiche di Bellezza — le decisioni che restano</title>
+<style>
+  :root {
+    --bg: #F6F1E7;
+    --surface: #FCFAF4;
+    --surface-2: #F1EADC;
+    --ink: #2F3B31;
+    --muted: #6E6F62;
+    --terra: #A85A42;
+    --verde: #5C7361;
+    --oro: #9A7B3F;
+    --line: #E3DCCB;
+    --shadow: 0 1px 2px rgba(47,59,49,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #221E18; --surface: #2B2620; --surface-2: #322C24;
+      --ink: #EAE3D4; --muted: #A79F8D; --terra: #D48664;
+      --verde: #93A88F; --oro: #C9A961; --line: #3A342B; --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #221E18; --surface: #2B2620; --surface-2: #322C24;
+    --ink: #EAE3D4; --muted: #A79F8D; --terra: #D48664;
+    --verde: #93A88F; --oro: #C9A961; --line: #3A342B; --shadow: none;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Nova", Palatino, Georgia, serif;
+    font-size: 17px; line-height: 1.65; margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px 90px; }
+  .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+  .eyebrow {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .18em; color: var(--terra); margin: 0 0 14px;
+  }
+
+  /* ---------- copertina ---------- */
+  header.cover {
+    padding: 84px 0 60px; border-bottom: 1px solid var(--line); margin-bottom: 8px;
+  }
+  header.cover h1 {
+    font-size: clamp(34px, 6vw, 50px); line-height: 1.1; margin: 0 0 18px; font-weight: 400;
+  }
+  header.cover .sub { font-size: 20px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+  .meta { font-size: 13px; color: var(--muted); letter-spacing: .02em; }
+
+  /* ---------- sezioni ---------- */
+  section { padding: 58px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: 0; }
+  h2 { font-size: clamp(25px, 4vw, 32px); line-height: 1.2; margin: 0 0 20px; font-weight: 400; }
+  h3 { font-size: 20px; margin: 34px 0 10px; font-weight: 600; }
+  p { margin: 0 0 16px; }
+  strong { font-weight: 600; }
+  .lead { font-size: 19px; }
+  .muted { color: var(--muted); }
+
+  /* ---------- numeri ---------- */
+  .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 26px 0 8px; }
+  .fig {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 16px; box-shadow: var(--shadow);
+  }
+  .fig .n { font-size: 30px; line-height: 1; color: var(--terra); display: block; margin-bottom: 8px; }
+  .fig .l {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px; line-height: 1.4; color: var(--muted);
+  }
+
+  /* ---------- barra distribuzione ---------- */
+  .dist { margin: 26px 0 10px; }
+  .dist-row { display: flex; align-items: center; gap: 12px; margin-bottom: 9px; }
+  .dist-lab {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px; color: var(--muted); width: 82px; flex: none; text-align: right;
+  }
+  .dist-bar { height: 22px; border-radius: 5px; background: var(--verde); flex: none; min-width: 3px; }
+  .dist-bar.hi { background: var(--terra); }
+  .dist-n {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px; font-weight: 600;
+  }
+
+  /* ---------- scala ---------- */
+  .steps { margin: 30px 0 6px; display: flex; flex-direction: column; gap: 12px; }
+  .step {
+    background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--verde);
+    border-radius: 10px; padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .step.gold { border-left-color: var(--oro); }
+  .step.top { border-left-color: var(--terra); }
+  .step.ghost { background: transparent; border-style: dashed; border-left-color: var(--line); }
+  .step-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .step-when {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--muted);
+  }
+  .step-val { font-size: 26px; color: var(--terra); }
+  .step.ghost .step-val { color: var(--muted); font-size: 20px; }
+  .step-what { margin: 8px 0 0; }
+  .step-note { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+
+  /* ---------- tabella ---------- */
+  .tablewrap { overflow-x: auto; margin: 24px 0 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15.5px; min-width: 480px; }
+  th, td { text-align: right; padding: 11px 12px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  thead th {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--ink);
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.good { color: var(--verde); font-weight: 600; }
+
+  /* ---------- riquadri ---------- */
+  .box {
+    background: var(--surface-2); border-radius: 12px; padding: 22px 24px; margin: 26px 0;
+  }
+  .box.warn { border-left: 4px solid var(--terra); background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--terra); }
+  .box h3 { margin-top: 0; }
+  .box p:last-child { margin-bottom: 0; }
+
+  .decision {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 24px 26px; margin: 22px 0; box-shadow: var(--shadow);
+  }
+  .decision .eyebrow { color: var(--verde); }
+  .decision h3 { margin-top: 0; font-size: 21px; }
+  .decision p:last-child { margin-bottom: 0; }
+  .ask {
+    margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line);
+    font-weight: 600; color: var(--terra);
+  }
+
+  ul { margin: 0 0 16px; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+
+  footer {
+    padding: 46px 0 0; border-top: 1px solid var(--line); margin-top: 20px;
+    font-size: 14px; color: var(--muted);
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16.5px; }
+    header.cover { padding: 56px 0 44px; }
+    section { padding: 44px 0; }
+    .dist-lab { width: 68px; font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="cover">
+  <p class="eyebrow">Programma referral · documento di decisione</p>
+  <h1>Amiche di Bellezza</h1>
+  <p class="sub">La scala dei premi, quanto costa davvero, e le sei cose che restano da decidere.</p>
+  <p class="meta">Preparato per Martina · 13 agosto 2026</p>
+</header>
+
+<section>
+  <p class="eyebrow">Il punto di partenza</p>
+  <h2>Il programma funziona. Solo che si ferma sempre al primo passo.</h2>
+
+  <p class="lead">In nove mesi le lettere nei pacchi hanno portato <strong>60 nuove clienti</strong>. Ognuna di loro ha generato in media <strong>365 €</strong>. Il costo per averle acquisite è stato di <strong>54 € a testa</strong> — contro i 168 € che ci costa acquisire una cliente con la pubblicità.</p>
+
+  <p>Cioè: <strong>è il canale di acquisizione più economico che abbiamo.</strong> Il problema non è quanto costa, è che quasi nessuna arriva alla seconda amica.</p>
+
+  <div class="figures">
+    <div class="fig"><span class="n">134</span><span class="l">donne che ci hanno presentato almeno un'amica</span></div>
+    <div class="fig"><span class="n">157</span><span class="l">nuove clienti arrivate così</span></div>
+    <div class="fig"><span class="n">57.283 €</span><span class="l">fatturato che hanno generato</span></div>
+    <div class="fig"><span class="n">427 €</span><span class="l">generati in media da ognuna di loro</span></div>
+  </div>
+
+  <h3>Quante amiche ha presentato ciascuna</h3>
+
+  <div class="dist">
+    <div class="dist-row"><span class="dist-lab">1 amica</span><span class="dist-bar hi" style="width:78%"></span><span class="dist-n">117</span></div>
+    <div class="dist-row"><span class="dist-lab">2 amiche</span><span class="dist-bar" style="width:9.4%"></span><span class="dist-n">14</span></div>
+    <div class="dist-row"><span class="dist-lab">3 amiche</span><span class="dist-bar" style="width:0.7%"></span><span class="dist-n">1</span></div>
+    <div class="dist-row"><span class="dist-lab">4 amiche</span><span class="dist-bar" style="width:0.7%"></span><span class="dist-n">1</span></div>
+    <div class="dist-row"><span class="dist-lab">5 amiche</span><span class="dist-bar" style="width:0.7%"></span><span class="dist-n">1</span></div>
+  </div>
+
+  <p><strong>Su 134 donne, 117 si sono fermate alla prima.</strong> È l'87%. E questo cambia dove va messo lo sforzo: un premio importante alla terza amica parla a tre persone, un premio alla seconda ne riguarda centodiciassette.</p>
+
+  <div class="box">
+    <p><strong>Una possibilità che non abbiamo ancora escluso.</strong> Può darsi che molte si siano fermate semplicemente perché <em>un'amica sola ce l'avevano</em>. In quel caso nessun premio le farà muovere, e la strada giusta è parlare a più donne invece che chiedere di più a chi ha già dato. Lo sapremo solo provando — ed è uno dei motivi per cui la scala va accesa e osservata, non discussa all'infinito.</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Decisione 1 · la principale</p>
+  <h2>La scala proposta</h2>
+
+  <p>Quattro gradini. Ogni premio si riceve <strong>nel momento in cui si raggiunge il gradino</strong>, e i premi non si sommano fra loro: chi arriva alla terza amica ha già ricevuto il premio della prima e della seconda lungo il percorso.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-head"><span class="step-when">Prima amica</span><span class="step-val">70 €</span></div>
+      <p class="step-what">Il credito da spendere come vuole. <strong>Resta esattamente com'è oggi</strong>, senza cambiare nulla di quello che è già stampato sulle lettere.</p>
+    </div>
+
+    <div class="step gold">
+      <div class="step-head"><span class="step-when">Seconda amica</span><span class="step-val">89 €</span></div>
+      <p class="step-what">Una <strong>giornata benessere tutta per lei</strong>, in una delle 43 spa di hotel 4 e 5 stelle in Italia.</p>
+      <p class="step-note">È il gradino nuovo, ed è quello che porta il peso: parla alle 117 donne che oggi si fermano dopo la prima.</p>
+    </div>
+
+    <div class="step gold">
+      <div class="step-head"><span class="step-when">Terza amica</span><span class="step-val">149 €</span></div>
+      <p class="step-what">Una <strong>giornata benessere per due</strong>: può portare con sé chi vuole. 46 centri in tutta Italia.</p>
+    </div>
+
+    <div class="step top">
+      <div class="step-head"><span class="step-when">Quinta amica</span><span class="step-val">219 €</span></div>
+      <p class="step-what">Un <strong>weekend: una notte con colazione e un'esperienza benessere, per due</strong>, in 21 spa selezionate.</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <p><strong>La scala non cresce solo di prezzo, cresce di natura</strong> — ed è la cosa che la rende raccontabile. Prima ricevi qualcosa da spendere. Poi una giornata per te sola. Poi una giornata da condividere con qualcuno. Poi una notte fuori. Ogni gradino è un tipo di regalo diverso dal precedente, non una dose più grande dello stesso.</p>
+    <p style="margin-top:14px">Tutti e tre i cofanetti sono <strong>dello stesso fornitore</strong>, quello con la reputazione migliore del settore. Tre premi della stessa famiglia si leggono come una scala; tre premi di tre marche diverse sembrano tre ripieghi.</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Il conto</p>
+  <h2>Perché regge a ogni livello</h2>
+
+  <p>La domanda vera non è quanto costa un premio, ma <strong>quanto ci costa acquisire una cliente nuova per questa strada</strong> — e se è meno di quanto ci costa comprarla con la pubblicità.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Se arriva a…</th>
+        <th>Premi ricevuti</th>
+        <th>+ costo lettere</th>
+        <th>Costo per cliente</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1 amica</td><td>70 €</td><td>54 €</td><td class="good">124 €</td></tr>
+      <tr><td>2 amiche</td><td>159 €</td><td>54 €</td><td class="good">134 €</td></tr>
+      <tr><td>3 amiche</td><td>308 €</td><td>54 €</td><td class="good">157 €</td></tr>
+      <tr><td>5 amiche</td><td>527 €</td><td>54 €</td><td class="good">159 €</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p><strong>Ogni riga sta sotto i 168 € che ci costa oggi una cliente acquisita con la pubblicità.</strong> E ognuna di queste clienti genera in media 365 €.</p>
+
+  <p>Detto in un altro modo: una donna che ci porta tre amiche ci fa entrare circa <strong>1.100 € di fatturato</strong> e le regaliamo <strong>308 €</strong>. Il programma si paga da solo a qualunque altezza della scala.</p>
+
+  <div class="box warn">
+    <h3>Tre cose da dire con onestà</h3>
+    <ul>
+      <li>Il costo di 168 € per cliente è quello del 2025 e comprende anche costi interni, non solo la pubblicità pura: dà l'ordine di grandezza, non il decimale.</li>
+      <li>I 54 € di costo delle lettere sono calcolati sul periodo da novembre a luglio.</li>
+      <li><strong>Il conto vero è migliore di questo:</strong> il credito da 70 € viene speso in nostri prodotti, che a noi costano meno del loro prezzo di vendita. Quanto meno, non lo sappiamo ancora con precisione — quindi abbiamo tenuto il conto prudente.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Decisione 2</p>
+  <h2>I due punti in cui la scala lascia scoperto qualcosa</h2>
+
+  <p>Una scala a gradini premia chi arriva sul gradino. Il che vuol dire che fra un gradino e l'altro, e dopo l'ultimo, c'è chi porta un'amica e non riceve niente. Sono due punti, e li mettiamo sul tavolo perché sono conseguenze della struttura, non difetti nascosti.</p>
+
+  <div class="steps" style="margin-top:26px">
+    <div class="step ghost">
+      <div class="step-head"><span class="step-when">Quarta amica</span><span class="step-val">niente</span></div>
+      <p class="step-what">Chi ha appena ricevuto il premio della terza deve trovarne <strong>due</strong> per ricevere il successivo, e la quarta non porterebbe nulla. Oggi invece ogni singola amica porta 70 €.</p>
+      <p class="step-note">Riguarda una persona sola in tutto il programma, quindi si può anche accettare. Da soppesare è il costo di coprirlo: tenendo i 70 € anche sulla quarta, il livello a cinque amiche passerebbe da 159 € a <strong>173 € per cliente</strong>, cioè cinque euro sopra il costo della pubblicità — su un conto che però è volutamente prudente e sovrastima quanto ci costano davvero i prodotti.</p>
+    </div>
+
+    <div class="step ghost">
+      <div class="step-head"><span class="step-when">Dalla sesta in poi</span><span class="step-val">niente</span></div>
+      <p class="step-what">Questo è più serio, perché è <strong>definitivo e colpisce le più generose</strong>. Chi ha portato cinque amiche, dalla sesta non riceverebbe più nulla per sempre — mentre oggi ogni amica le vale 70 €. Toglieremmo il motore proprio a chi lo ha usato di più.</p>
+    </div>
+  </div>
+
+  <div class="decision">
+    <p class="eyebrow">La proposta</p>
+    <h3>Dalla sesta amica in poi si entra in un secondo livello: 100 € per ogni amica</h3>
+    <p>Non 70, che dopo un weekend regalato suonerebbe come una retrocessione — come tornare al punto di partenza. <strong>100 € si legge come una fascia superiore</strong>: è più della cifra con cui aveva cominciato, e dà un nome a quello che le è successo. Non «sei tornata all'inizio», ma <em>«sei entrata nel secondo livello»</em>.</p>
+    <p>E più il rapporto continua, <strong>più diventa conveniente per noi</strong>: a sei amiche siamo a 158 € per cliente, a dieci scendiamo a 157 e la curva continua a scendere, perché 100 € è meno della media di quello che spendiamo nei primi gradini. Il tetto oltre il quale non converrebbe più è di circa 114 € per amica: <strong>100 € ci lascia margine per sempre.</strong></p>
+    <p class="ask">Ti torna la scala così com'è? Il ritorno a 100 € dalla sesta amica? E cosa facciamo della quarta — la lasciamo vuota o teniamo i 70 €?</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Decisione 3</p>
+  <h2>Le donne che hanno già presentato: partono da zero o da dove sono?</h2>
+
+  <p>Quando la scala si accende, le 134 donne che ci hanno già presentato qualcuno hanno due possibilità: entrare con il numero di amiche che hanno davvero portato, oppure ricominciare da capo come tutte.</p>
+
+  <p>Non è una questione di forma. <strong>Tre di loro hanno già superato la terza amica</strong>, e quattordici sono a un passo dal secondo gradino: con lo storico riconosciuto, il programma parte con diciassette donne che si muovono davvero, invece che con centotrenta contatori a zero. Ripartendo da capo, invece, la prima cosa che leggono le uniche tre che hanno fatto il lavoro difficile è <em>«sei a zero»</em>.</p>
+
+  <div class="decision">
+    <p class="eyebrow">La proposta</p>
+    <h3>Il conto sì, i premi arretrati no</h3>
+    <p>Entrano nella scala con il numero che hanno già maturato, ma <strong>il premio lo ricevono al primo passo che fanno da qui in avanti</strong>. Così le quattordici a quota due sono davvero a un'amica dal premio, e nessuno si trova a dover consegnare diciassette regali il giorno del lancio.</p>
+    <p class="ask">Sei d'accordo, o preferisci che tutte ripartano da zero?</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Decisione 4</p>
+  <h2>Quando chiediamo di parlare di noi a un'amica</h2>
+
+  <p>Oggi lo chiediamo <strong>in base a una cosa nostra</strong>: abbiamo spedito un pacco, quindi dentro mettiamo la lettera. E la lettera va in <em>tutti</em> i pacchi — quindi una cliente da quattro anni l'ha ricevuta venti volte. Non è più un momento: è diventata carta.</p>
+
+  <p>La proposta è ribaltarlo e chiederlo <strong>in base a una cosa sua</strong>, cioè quando le è successo qualcosa che la mette nella condizione di parlarne. Quattro momenti possibili, in ordine di forza:</p>
+
+  <ul>
+    <li><strong>Il risultato</strong>, verso i due mesi: quando la pelle è cambiata e sono le amiche a chiederle cosa ha fatto. È il momento in cui finalmente ha qualcosa da raccontare.</li>
+    <li><strong>Il secondo ordine</strong>: è il segnale di soddisfazione più onesto che esista, perché è pagato. Oggi lo trattiamo come il dodicesimo.</li>
+    <li><strong>Dopo una recensione positiva</strong>: chi ha appena dichiarato in pubblico di essere contenta è predisposta a dirlo anche in privato.</li>
+    <li><strong>Dopo la videoconsulenza</strong>: il momento con più calore umano, e non costa nulla.</li>
+  </ul>
+
+  <div class="decision">
+    <p class="eyebrow">La proposta</p>
+    <h3>Accenderne due, non quattro</h3>
+    <p>Con circa sei nuove presentazioni al mese, spalmarle su quattro momenti diversi rende impossibile capire quale funziona: i numeri sarebbero troppo piccoli per dire qualcosa per mesi. Meglio due momenti seguiti bene.</p>
+    <p class="ask">Quale accenderesti per primo?</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Decisione 5</p>
+  <h2>La scadenza del 31 dicembre — e da quando possiamo partire</h2>
+
+  <p>L'iniziativa porta scritta una data di fine, ed è già stata prorogata più di una volta. <strong>Una scadenza che si sposta ogni volta smette di essere una scadenza</strong>: chi la legge ha già imparato che non conta.</p>
+
+  <p>E c'è una ragione nuova per riguardarla adesso: una scala a gradini chiede <em>mesi</em> per dare frutti — una donna che porta la seconda amica lo fa nel suo tempo, non nel nostro. Un programma così non può vivere dentro una cornice che scade ogni pochi mesi.</p>
+
+  <div class="box warn">
+    <h3>Ma prima c'è una cosa che vincola la data di partenza</h3>
+    <p>L'iniziativa in corso è dichiarata valida <strong>fino al 31 dicembre 2026</strong>, e lo dice la lettera stessa — che è già stampata, già dentro i pacchi e già nelle mani delle clienti. La scorta copre settembre e ottobre.</p>
+    <p>Finché quella data non è passata, il programma che vive nelle case delle nostre clienti è quello attuale, con le sue regole. Accendere il nuovo mentre il vecchio è ancora dichiarato valido significherebbe far convivere due promesse diverse nello stesso momento.</p>
+    <p><strong>La lettura che ne diamo è che il programma nuovo parta a gennaio</strong>, quando la promessa attuale è scaduta per davvero. Ma è una lettura, non una certezza: la decisione è tua.</p>
+  </div>
+
+  <div class="decision">
+    <p class="ask" style="border:0; padding:0; margin:0">Prorogiamo ancora o diamo al programma una forma stabile senza scadenza? E confermi che il nuovo si accende quando il vecchio è concluso, cioè da gennaio?</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Decisione 6</p>
+  <h2>Due cose piccole che valgono più di quanto sembri</h2>
+
+  <div class="decision">
+    <p class="eyebrow">A</p>
+    <h3>Il QR code sulla lettera esiste già — lo teniamo come unico veicolo?</h3>
+    <p>Sulla lettera c'è un QR che porta alla pagina dedicata, e funziona anche <strong>fotografato</strong>: significa che una donna può passarlo a un'amica anche senza vederla di persona, per messaggio. È già quello che serviva.</p>
+    <p>La domanda è se basta, o se conviene affiancargli qualcosa di digitale che si possa inoltrare su WhatsApp — con il rovescio che una cosa inoltrabile gira, e può finire in un gruppo.</p>
+    <p class="ask">Il QR basta, o vuoi anche una versione digitale?</p>
+  </div>
+
+  <div class="decision">
+    <p class="eyebrow">B</p>
+    <h3>«Due Bonus esclusivi» — ma non diciamo quali</h3>
+    <p>La lettera promette all'amica <em>«due Bonus esclusivi, pensati per darle il benvenuto»</em>, e si ferma lì. Non dice cosa sono.</p>
+    <p>In realtà sono <strong>una videoconsulenza con la beauty expert e un beauty set</strong>, cioè un pacchetto che vale <strong>125 €</strong>. Ma chi legge la lettera non lo sa: ha in mano una promessa senza contenuto, e quando ne parla a un'amica non ha niente da elencare. Non può dirle <em>«ti regalano una consulenza con l'esperta e un set»</em>, perché quella frase non ce l'ha.</p>
+    <p>È la cosa più economica di tutto questo documento: il regalo esiste già, è già attivo e non costa un euro in più. <strong>Manca solo scritto.</strong></p>
+    <p class="ask">Possiamo dire apertamente cosa sono i due bonus, e quanto valgono?</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">In breve</p>
+  <h2>Le sei cose su cui aspettiamo te</h2>
+
+  <ul>
+    <li><strong>La scala</strong> — 70 · 89 · 149 · 219, e il ritorno a 100 € dalla sesta amica in poi.</li>
+    <li><strong>La quarta amica</strong> — la lasciamo vuota o teniamo i 70 €, come dice la lettera.</li>
+    <li><strong>Le 134 donne che hanno già presentato</strong> — entrano col loro numero o ripartono da zero.</li>
+    <li><strong>Il momento</strong> da cui cominciare a chiedere.</li>
+    <li><strong>La scadenza e la data di partenza</strong> — proroga o forma stabile, e se il nuovo parte da gennaio.</li>
+    <li><strong>Il QR e il pacchetto dell'amica</strong> — se bastano così come sono.</li>
+  </ul>
+
+  <p class="lead">Tutto il resto è già disegnato e non aspetta nessuno.</p>
+</section>
+
+<footer>
+  <p>Documento interno bSoul · 13 agosto 2026. I dati provengono dal report di Asia aggiornato al 13/8/2026, dalle informazioni di Silvia sui costi di stampa e dai listini dei cofanetti verificati alla stessa data.</p>
+</footer>
+
+</div>
+</body>
+</html>
